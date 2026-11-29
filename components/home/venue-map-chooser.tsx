@@ -7,8 +7,8 @@ import { detectPlatform, type Platform } from '@/lib/platform';
 interface VenueMapChooserProps {
     venueName: string;
     venueAddress: string;
-    /** 'default': red-on-paper "HOME VENUE" button (the venue strip). 'ghocase': the flyer colours, for the show hero. */
-    variant?: 'default' | 'ghocase';
+    /** 'default': red-on-paper "HOME VENUE" button (the venue strip). 'ghocase': the flyer colours, for the show hero. 'page': the site's own colours, for the /shows page. */
+    variant?: 'default' | 'ghocase' | 'page';
     /** Button content. Defaults to "HOME VENUE ↗"; the ghocase hero passes its venue line. */
     label?: React.ReactNode;
 }
@@ -32,6 +32,14 @@ const STYLES = {
         list: 'flex flex-col gap-2 md:flex-row md:gap-3',
         item: 'md:w-52',
         link: `flex min-h-11 items-center justify-between border-2 border-(--gc-paper) bg-(--gc-ink)/70 px-4 font-mono text-[11px] font-semibold uppercase tracking-[.1em] hover:border-(--gc-sky) hover:bg-(--gc-sky) hover:text-(--gc-ink) focus-visible:border-(--gc-sky) focus-visible:bg-(--gc-sky) focus-visible:text-(--gc-ink) ${FOCUS_PAPER}`,
+    },
+    page: {
+        trigger:
+            '-my-3 cursor-pointer py-3 text-left underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        panel: 'basis-full pt-3',
+        list: 'flex flex-col gap-2 sm:flex-row sm:gap-3',
+        item: 'sm:w-48',
+        link: 'flex min-h-11 items-center justify-between rounded-md border border-border px-4 text-sm font-medium hover:bg-accent focus-visible:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     },
 } as const;
 
