@@ -75,15 +75,42 @@ export async function getShowsContent(): Promise<ShowsContent> {
             imageWithAlt('img-4498', 'GGR & Friends Part 2 event photography'),
         ],
         gallery: [
-            imageWithAlt('hst5409-enhanced-nr', 'Live music performance with dynamic lighting effects'),
-            imageWithAlt('0286cba7-8496-4ba6-b2f7-acc9691751b1', 'Music event crowd enjoying live performance'),
-            imageWithAlt('img-4045', 'Concert venue with stage setup and lighting rig'),
-            imageWithAlt('img-4515', 'Musician performing on stage with instruments'),
-            imageWithAlt('img-4510', 'Audience view from concert photography'),
-            imageWithAlt('hst3437-enhanced-nr', 'Enhanced concert photography with vibrant stage lighting'),
-            imageWithAlt('img-4508', 'Live music event with stage production'),
-            imageWithAlt('photo-095202374210', 'Live music event with stage production'),
+            // Hand-picked and grouped by look, strongest first. Photos left out stay in public/images.
+            // Big moments
+            imageWithAlt('ggr-photo-02', 'Performer climbing the graffiti stage wall during a set'),
+            imageWithAlt('ggr-photo-03', 'Two artists performing on stage in magenta and red light'),
+            imageWithAlt('ggr-photo-05', 'Artist in a patterned outfit pointing up on stage in green and blue light'),
+            imageWithAlt('ggr-photo-14', 'Performer standing on a ledge in front of the graffiti wall'),
+            imageWithAlt('ggr-photo-01', 'Performer seated on a speaker, rapping in blue and yellow stage light'),
+            imageWithAlt('ggr-photo-50', 'Artist in a yellow tee singing with his head back in warm light'),
+            // Crowd and full stage
+            imageWithAlt('ggr-photo-06', 'Two artists performing on stage in green light with the crowd in front'),
+            imageWithAlt('ggr-photo-04', 'Artist performing on stage in blue light with a sticker-covered wall behind'),
+            imageWithAlt('ggr-photo-28', 'Artist kneeling on stage, performing in cyan light'),
+            imageWithAlt('ggr-photo-36', 'Wide shot of a stage show in blue light with a crowd in front'),
             imageWithAlt('photo-0915202381027', 'Live music event with stage production'),
+            imageWithAlt('ggr-photo-10', 'Group of artists performing together on stage'),
+            // Color and light
+            imageWithAlt('ggr-photo-11', 'Artist in a puffer jacket performing in pink and cyan light'),
+            imageWithAlt('ggr-photo-26', 'Artist sitting cross-legged on stage in pink and blue light'),
+            imageWithAlt('ggr-photo-27', 'Artist in a cap and light blue shirt performing in pink light'),
+            imageWithAlt('ggr-photo-43', 'Artist in a GGR shirt performing under green lights'),
+            imageWithAlt('ggr-photo-49', 'Artist with green hair rapping on stage in green and blue light'),
+            imageWithAlt('ggr-photo-16', 'Two artists sharing the mic on stage in green light'),
+            // Purple and blue
+            imageWithAlt('img-4508', 'Live music event with stage production'),
+            imageWithAlt('ggr-photo-15', 'Close-up of an artist smiling mid-song with the mic'),
+            imageWithAlt('ggr-photo-24', 'Artist in a number 8 jersey with arms raised in purple light'),
+            imageWithAlt('ggr-photo-40', 'Close-up of an artist with locs rapping in purple light'),
+            imageWithAlt('ggr-photo-41', 'Artist in a black hoodie with an arm raised on stage in blue light'),
+            imageWithAlt('ggr-photo-57', 'Fisheye shot of artists seated on stage in purple and pink light'),
+            // Moody and contrast
+            imageWithAlt('ggr-photo-53', 'Artist leaning back mid-song under a red venue sign'),
+            imageWithAlt('ggr-photo-47', 'Two artists performing on stage in front of a sticker wall'),
+            imageWithAlt('ggr-photo-07', 'Artist performing in front of a yellow portrait mural'),
+            imageWithAlt('ggr-photo-08', 'Artist in a blue cap rapping on stage'),
+            imageWithAlt('ggr-photo-13', 'DJ at the decks with a laptop on stage'),
+            imageWithAlt('0286cba7-8496-4ba6-b2f7-acc9691751b1', 'Music event crowd enjoying live performance'),
         ],
     };
 }
