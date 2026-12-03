@@ -33,3 +33,11 @@ export function getShowState(
     }
     return 'tba';
 }
+
+/**
+ * The event the /shows page features: the announced one on its day or before, otherwise none. The same rule as
+ * 'upcoming' above, so the page and the hero agree.
+ */
+export function getUpcomingEvent<T extends Pick<GgrEvent, 'date'>>(today: string, nextEvent?: T): T | undefined {
+    return getShowState(today, nextEvent) === 'upcoming' ? nextEvent : undefined;
+}
