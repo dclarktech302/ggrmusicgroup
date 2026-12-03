@@ -4,7 +4,7 @@ import Image from "next/image";
 import * as React from "react";
 import type { ShowsImage } from "@/lib/types";
 
-// The grid starts with the first 18 photos and "Show more" reveals 18 at a time (18, 36, 54 and 66 all fill whole
+// The grid starts with the first 18 photos and "Show more" reveals 18 at a time (multiples of 6 fill whole
 // rows in both the 2- and 3-column grids). The lightbox still steps through every photo, shown or not.
 const INITIAL_COUNT = 18;
 const STEP = 18;
