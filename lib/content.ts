@@ -1,6 +1,6 @@
 import { getImage, imageFields, imageWithAlt } from '@/lib/images';
 import { SIGNUP_URL } from '@/lib/signup';
-import type { GgrEvent, HomeContent, OfferImages, ShowsContent } from '@/lib/types';
+import type { GgrEvent, HomeContent, OfferImages, PartnerImages, ShowsContent } from '@/lib/types';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -115,13 +115,14 @@ export async function getShowsContent(): Promise<ShowsContent> {
     };
 }
 
-/** "What We Offer" accordion images (stock photos). Swap slugs/alt text here; the component only reads this shape. */
+/** Home page artist-access images. Swap slugs/alt text here; the component only reads this shape. */
 export async function getOfferImages(): Promise<OfferImages> {
     return {
-        'item-1': imageWithAlt('artistic-setting', 'Man standing around graffiti'),
-        'item-2': imageWithAlt('sound-board', 'High quality soundboard for music recording'),
-        'item-3': imageWithAlt('guitar-amps', 'Guitar amplifiers for music recording'),
-        'item-4': imageWithAlt('piano-instructor-student', 'Piano instructor and student'),
+        // Stock photo until there is a real one of the studio.
+        'item-1': imageWithAlt('sound-board', 'Soundboard in a recording studio'),
+        'item-2': imageWithAlt('ggr-photo-02', 'Performer leaning out over the crowd in front of a mural'),
+        'item-3': imageWithAlt('ggr-photo-01', 'Artist seated with a mic under yellow and blue light'),
+        'item-4': imageWithAlt('ghocasev-8', 'Large group of artists posing together at GHOCASE V'),
     };
 }
 
@@ -153,4 +154,12 @@ export function buildTickerText(event: GgrEvent): string {
         .filter(Boolean)
         .map((part) => `${part} ✕ `)
         .join('');
+}
+
+/** Home page images for the sponsors and venues section. */
+export async function getPartnerImages(): Promise<PartnerImages> {
+    return {
+        sponsor: imageWithAlt('ggr-photo-04', 'Performer facing a crowd holding up phones'),
+        venue: imageWithAlt('ggr-photo-05', 'Performer pointing out to the crowd'),
+    };
 }

@@ -1,94 +1,65 @@
-'use client'
-
 import Image from 'next/image'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { ChartBarIncreasingIcon, Mic, Music, Users } from 'lucide-react'
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { ArrowRight } from 'lucide-react'
+import { SIGNUP_URL } from '@/lib/signup'
 import type { OfferImageKey, OfferImages } from '@/lib/types'
 
+const linkClass = 'underline underline-offset-4'
+
+const rows: { key: OfferImageKey; title: string; text: string; focus: string }[] = [
+    { key: 'item-1', title: 'The Studio', text: 'Recording, mixing and mastering at Groove Factory Studios in Cambridge.', focus: 'object-center' },
+    { key: 'item-2', title: 'The Stage', text: 'Perform at GGR showcases.', focus: 'object-[50%_20%]' },
+    { key: 'item-3', title: 'The Spotlight', text: 'Get featured on our platform and reach a wider audience.', focus: 'object-[50%_30%]' },
+    { key: 'item-4', title: 'The Community', text: 'Network, collaborate and grow with other artists and creators.', focus: 'object-center' },
+]
+
 export default function FeaturesWithImages({ images }: { images: OfferImages }) {
-    const [activeItem, setActiveItem] = useState<OfferImageKey>('item-1')
-
     return (
-        <section className="py-12 md:pb-20 lg:pb-32">
-            <div className="bg-linear-to-b absolute inset-0 -z-10 sm:inset-6 sm:rounded-b-3xl dark:block dark:to-[color-mix(in_oklab,var(--color-zinc-900)_75%,var(--color-background))]"></div>
-            <div className="mx-auto max-w-5xl space-y-8 px-6 md:space-y-16 lg:space-y-20 dark:[--color-border:color-mix(in_oklab,var(--color-white)_10%,transparent)]">
-                <div className="relative z-10 mx-auto max-w-2xl space-y-6 text-center">
-                    <h2 className="text-balance text-4xl font-semibold lg:text-6xl">What We Offer</h2>
-                    <p>GGR Music Group offers a comprehensive suite of services designed to support artists and music professionals at every stage of their career.</p>
+        <section className="py-12 md:py-20">
+            <div className="mx-auto max-w-6xl space-y-12 px-6">
+                <div className="max-w-3xl space-y-4">
+                    <h2 className="font-display text-balance text-4xl font-extrabold uppercase leading-none lg:text-6xl">Access for Serious Artists</h2>
+                    <p className="text-lg">For artists ready to take their music further: record it, perform it and grow with a community behind you.</p>
                 </div>
 
-                <div className="grid gap-12 sm:px-12 md:grid-cols-2 lg:gap-20 lg:px-0">
-                    <Accordion
-                        type="single"
-                        value={activeItem}
-                        onValueChange={(value) => setActiveItem(value as OfferImageKey)}
-                        className="w-full">
-                        <AccordionItem value="item-1">
-                            <AccordionTrigger>
-                                <div className="flex items-center gap-2 text-base">
-                                    <ChartBarIncreasingIcon className="size-4" />
-                                    Promotion and Marketing Packages
-                                </div>
-                            </AccordionTrigger>
-                            <AccordionContent>Comprehensive packages to suite the need at any stage of your creative career in the entertainment industry.</AccordionContent>
-                        </AccordionItem>
-                        <AccordionItem value="item-2">
-                            <AccordionTrigger>
-                                <div className="flex items-center gap-2 text-base">
-                                    <Music className="size-4" />
-                                    Music Production and Distribution
-                                </div>
-                            </AccordionTrigger>
-                            <AccordionContent>Experience enterprise level studio-quality production with our professional recording and mixing services.</AccordionContent>
-                        </AccordionItem>
-                        <AccordionItem value="item-3">
-                            <AccordionTrigger>
-                                <div className="flex items-center gap-2 text-base">
-                                    <Mic className="size-4" />
-                                    Artist Spotlight and Performances
-                                </div>
-                            </AccordionTrigger>
-                            <AccordionContent>Get featured on our platform to reach a wider audience and connect with fans.</AccordionContent>
-                        </AccordionItem>
-                        <AccordionItem value="item-4">
-                            <AccordionTrigger>
-                                <div className="flex items-center gap-2 text-base">
-                                    <Users className="size-4" />
-                                    Community Support and Growth
-                                </div>
-                            </AccordionTrigger>
-                            <AccordionContent>Join our community of artists and creators to network, collaborate, and grow together.</AccordionContent>
-                        </AccordionItem>
-                    </Accordion>
+                <ul>
+                    {rows.map((row, i) => (
+                        <li key={row.key} className="border-ggr-line flex flex-col gap-6 border-t py-8 md:flex-row md:items-center md:gap-12 md:even:flex-row-reverse">
+                            <div className="relative h-60 w-full overflow-hidden rounded-xl bg-zinc-900 md:h-80 md:flex-1">
+                                <Image
+                                    src={images[row.key].src}
+                                    alt={images[row.key].alt}
+                                    fill
+                                    sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 100vw"
+                                    className={`object-cover ${row.focus}`}
+                                    placeholder="blur"
+                                    blurDataURL={images[row.key].blurDataURL}
+                                />
+                            </div>
+                            <div className="space-y-3 md:flex-1">
+                                <span className="text-ggr-cyan font-mono text-sm">{String(i + 1).padStart(2, '0')}</span>
+                                <h3 className="font-display text-3xl font-extrabold uppercase leading-none lg:text-5xl">{row.title}</h3>
+                                <p>{row.text}</p>
+                                {row.key === 'item-1' && (
+                                    <p className="text-sm">
+                                        Follow Groove Factory on{' '}
+                                        <a href="https://www.instagram.com/groovefactoryusa" target="_blank" rel="noopener noreferrer" className={linkClass}>Instagram</a>{' '}
+                                        and{' '}
+                                        <a href="https://www.threads.com/@groovefactoryusa" target="_blank" rel="noopener noreferrer" className={linkClass}>Threads</a>.
+                                    </p>
+                                )}
+                            </div>
+                        </li>
+                    ))}
+                </ul>
 
-                    <div className="bg-background relative flex overflow-hidden rounded-3xl border p-2">
-                        <div className="w-15 absolute inset-0 right-0 ml-auto border-l"></div>
-                        <div className="aspect-76/59 bg-background relative w-[calc(3/4*100%+3rem)] rounded-2xl">
-                            <AnimatePresence mode="wait">
-                                <motion.div
-                                    key={`${activeItem}-id`}
-                                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                                    transition={{ duration: 0.2 }}
-                                    className="relative size-full overflow-hidden rounded-2xl border bg-zinc-900 shadow-md">
-                                    <Image
-                                        src={images[activeItem].src}
-                                        alt={images[activeItem].alt}
-                                        fill
-                                        // Image box is ~75vw below 640px, ~34vw at md, 370px from lg up.
-                                        sizes="(min-width: 1024px) 370px, (min-width: 768px) 34vw, (min-width: 640px) 500px, 75vw"
-                                        className="object-cover object-left-top dark:mix-blend-lighten"
-                                        placeholder="blur"
-                                        blurDataURL={images[activeItem].blurDataURL}
-                                    />
-                                </motion.div>
-                            </AnimatePresence>
-                        </div>
-                    </div>
-                </div>
+                <a
+                    href={SIGNUP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold transition-opacity hover:opacity-90">
+                    Get in touch
+                    <ArrowRight className="size-4" />
+                </a>
             </div>
         </section>
     )
