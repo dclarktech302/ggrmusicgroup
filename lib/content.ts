@@ -115,14 +115,14 @@ export async function getShowsContent(): Promise<ShowsContent> {
     };
 }
 
-/** Home page artist-access accordion images. Swap slugs/alt text here; the component only reads this shape. */
+/** Home page artist-access images. Swap slugs/alt text here; the component only reads this shape. */
 export async function getOfferImages(): Promise<OfferImages> {
     return {
         // Stock photo until there is a real one of the studio.
         'item-1': imageWithAlt('sound-board', 'Soundboard in a recording studio'),
-        'item-2': imageWithAlt('ggr-photo-36', 'Wide shot of a stage show in blue light with a crowd in front'),
-        'item-3': imageWithAlt('ggr-photo-28', 'Artist kneeling on stage, performing in cyan light'),
-        'item-4': imageWithAlt('ggr-photo-29', 'Group of friends posing at the venue bar'),
+        'item-2': imageWithAlt('ggr-photo-02', 'Performer leaning out over the crowd in front of a mural'),
+        'item-3': imageWithAlt('ggr-photo-01', 'Artist seated with a mic under yellow and blue light'),
+        'item-4': imageWithAlt('ghocasev-8', 'Large group of artists posing together at GHOCASE V'),
     };
 }
 
