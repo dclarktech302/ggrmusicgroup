@@ -1,6 +1,6 @@
 import { getImage, imageFields, imageWithAlt } from '@/lib/images';
 import { SIGNUP_URL } from '@/lib/signup';
-import type { GgrEvent, HomeContent, OfferImages, ShowsContent } from '@/lib/types';
+import type { GgrEvent, HomeContent, OfferImages, PartnerImages, ShowsContent } from '@/lib/types';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -154,4 +154,12 @@ export function buildTickerText(event: GgrEvent): string {
         .filter(Boolean)
         .map((part) => `${part} ✕ `)
         .join('');
+}
+
+/** Home page images for the sponsors and venues section. */
+export async function getPartnerImages(): Promise<PartnerImages> {
+    return {
+        sponsor: imageWithAlt('ggr-photo-04', 'Performer facing a crowd holding up phones'),
+        venue: imageWithAlt('ggr-photo-05', 'Performer pointing out to the crowd'),
+    };
 }
