@@ -5,7 +5,7 @@ import { GhoCaseHero } from '@/components/home/ghocase-hero';
 import { ShowStub } from '@/components/home/show-stub';
 import { VenueStrip } from '@/components/home/venue-strip';
 import { getHomeContent } from '@/lib/content';
-import { easternToday, getShowState } from '@/lib/show-state';
+import { easternToday, getHeroShow } from '@/lib/show-state';
 
 const LINK_CLASS =
     'font-mono text-[11px] uppercase tracking-[.12em] text-ggr-bone underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ggr-violet-lt md:text-xs md:underline-offset-[5px]';
@@ -19,12 +19,12 @@ const LINK_CLASS =
  * up with the headline's left edge.
  */
 export default async function GgrHero() {
-    const { heroImage, showHeroImage, ctaHref, nextEvent, lastEvent, artistsHref } = await getHomeContent();
-    const state = getShowState(easternToday(), nextEvent, lastEvent);
-    const stubEvent = state === 'upcoming' ? nextEvent : state === 'recent' ? lastEvent : undefined;
+    const { heroImage, showHeroImage, ctaHref, shows, artistsHref } = await getHomeContent();
+    const { state, event } = getHeroShow(easternToday(), shows);
+    const nextEvent = state === 'upcoming' ? event : undefined;
 
     // The show-specific hero only while that show is the upcoming one; afterwards the default hero returns by itself.
-    const showVariant = state === 'upcoming' && nextEvent?.heroVariant === 'ghocase' ? nextEvent : undefined;
+    const showVariant = nextEvent?.heroVariant === 'ghocase' ? nextEvent : undefined;
 
     return (
         <div className={`${archivo.variable} ${jetbrainsMono.variable}`}>
@@ -77,7 +77,7 @@ export default async function GgrHero() {
                         </div>
 
                         <div className="ggr-rise mt-auto pt-10 lg:pt-16">
-                            <ShowStub state={state} event={stubEvent} />
+                            <ShowStub state={state} event={event} />
                         </div>
                     </div>
                 </section>
@@ -85,7 +85,7 @@ export default async function GgrHero() {
 
             {/* The strip has the map links, so it only makes sense when there is a venue to show. The show hero carries
                 its own map link on the venue line, so the strip is skipped under it. */}
-            {state === 'upcoming' && nextEvent && !showVariant && (
+            {nextEvent && !showVariant && (
                 <div className="bg-black pb-14 md:pb-20 lg:bg-ggr-page">
                     <div className="bg-ggr-page font-display">
                         <VenueStrip name={nextEvent.venueShortName} venueName={nextEvent.venueName} venueAddress={nextEvent.venueAddress} />
