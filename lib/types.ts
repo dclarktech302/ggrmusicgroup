@@ -66,10 +66,8 @@ export interface HomeContent {
     heroImage: HeroImage;
     /** Background photo for the show-specific hero variant (see GgrEvent.heroVariant). */
     showHeroImage: HeroImage;
-    /** Announced upcoming show. Leave unset when nothing is announced. */
-    nextEvent?: GgrEvent;
-    /** Most recent past show, used for the recap. */
-    lastEvent?: GgrEvent;
+    /** Every show, past and announced, in any order. The date decides which is next (see lib/show-state.ts). */
+    shows: GgrEvent[];
     /** "Artists: perform" link. The link is hidden until this is set. */
     artistsHref?: string;
 }

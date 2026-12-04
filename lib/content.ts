@@ -28,42 +28,44 @@ export async function getHomeContent(): Promise<HomeContent> {
             { id: 'mic', label: 'PHOTO · MIC', alt: 'Singer on the mic under purple light', gradient: 'linear-gradient(180deg,#5a5a5a,#1a1a1a)', ...imageFields('img-4508') },
             { id: 'dj', label: 'PHOTO · DJ', alt: 'Mixing console with lit faders', gradient: 'linear-gradient(140deg,#777,#222)', ...imageFields('sound-board') },
         ],
-        // GHO-CASE 8 is the upcoming show. Once its date has passed the hero and stub fall back on their own (the
-        // recap shows for 45 days). To announce another show, replace this block; drop `heroVariant` for the default hero.
-        nextEvent: {
-            // Same wording as the Eventbrite listing.
-            title: 'Tha GHO-CASE 8',
-            editionLabel: 'GHO-CASE No. 08',
-            date: '2026-12-04',
-            doorsTime: '7PM',
-            showTime: '8PM',
-            ageLimit: '18+',
-            price: '$5 at the door',
-            // $5 plus a $2.18 Eventbrite processing fee.
-            onlinePrice: '$7.18 online',
-            ticketUrl: 'https://www.eventbrite.com/e/tha-gho-case-8-tickets-2004867494646',
-            lineup: ['Iamshowbizz', 'Linthanos', 'Neff', 'D. Royal', 'GloTheDilf'],
-            blurb: 'A live hip-hop artist competition. Judges and the crowd vote, and three winners get prizes.',
-            heroVariant: 'ghocase',
-            venueName: 'The Smoky Heifer',
-            venueShortName: 'The Smoky Heifer',
-            venueAddress: '3 Ninth St FL 2, Ocean City, MD 21842',
-            city: 'Ocean City',
-            state: 'MD',
-        },
-        // Most recent past show: the recap shows for 45 days after its date when no show is upcoming.
-        lastEvent: {
-            title: 'Ghostfest 4',
-            editionLabel: 'Ghostfest No. 04',
-            date: '2026-10-24',
-            doorsTime: '6PM',
-            venueName: 'Lurking Class Skate Shop',
-            venueShortName: 'Lurking Class',
-            // Source: City of Salisbury business directory. Verify against the shop's own page.
-            venueAddress: '213 W Main St, Salisbury, MD 21801',
-            city: 'Salisbury',
-            state: 'MD',
-        },
+        // Every show, in any order. The date (Eastern) decides: today or later is the next show (the soonest if there are
+        // several); earlier is past, listed on /shows, and the newest one gets the home recap for 45 days. So nothing
+        // needs editing after a show. To announce one, add an entry; leave `heroVariant` off for the default hero.
+        shows: [
+            {
+                // Same wording as the Eventbrite listing.
+                title: 'Tha GHO-CASE 8',
+                editionLabel: 'GHO-CASE No. 08',
+                date: '2026-12-04',
+                doorsTime: '7PM',
+                showTime: '8PM',
+                ageLimit: '18+',
+                price: '$5 at the door',
+                // $5 plus a $2.18 Eventbrite processing fee.
+                onlinePrice: '$7.18 online',
+                ticketUrl: 'https://www.eventbrite.com/e/tha-gho-case-8-tickets-2004867494646',
+                lineup: ['Iamshowbizz', 'Linthanos', 'Neff', 'D. Royal', 'GloTheDilf'],
+                blurb: 'A live hip-hop artist competition. Judges and the crowd vote, and three winners get prizes.',
+                heroVariant: 'ghocase',
+                venueName: 'The Smoky Heifer',
+                venueShortName: 'The Smoky Heifer',
+                venueAddress: '3 Ninth St FL 2, Ocean City, MD 21842',
+                city: 'Ocean City',
+                state: 'MD',
+            },
+            {
+                title: 'Ghostfest 4',
+                editionLabel: 'Ghostfest No. 04',
+                date: '2026-10-24',
+                doorsTime: '6PM',
+                venueName: 'Lurking Class Skate Shop',
+                venueShortName: 'Lurking Class',
+                // Source: City of Salisbury business directory. Verify against the shop's own page.
+                venueAddress: '213 W Main St, Salisbury, MD 21801',
+                city: 'Salisbury',
+                state: 'MD',
+            },
+        ],
     };
 }
 

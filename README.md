@@ -17,12 +17,12 @@ No environment variables are needed. The other scripts are in [`package.json`](p
 
 - `app/`: the routes (`/`, `/shows`, and `/subscribe`, which redirects to the komi.io form).
 - `components/`: page sections. `home/` is the home hero and `ui/` holds small primitives.
-- `lib/`: site content (`content.ts`) and its types (`types.ts`, including `GgrEvent`, the featured event), the komi.io signup link (`signup.ts`), the image manifest, and the map-link helpers with their tests.
+- `lib/`: site content (`content.ts`) and its types (`types.ts`, including `GgrEvent`, one show), the komi.io signup link (`signup.ts`), the image manifest, and the map-link helpers with their tests.
 - `scripts/`: the image pipeline ([options](scripts/README.md)).
 - `public/images/`: optimized photos plus logos and icons.
 - `originals/`: raw photos for the pipeline. Gitignored.
 
-To change the featured event, edit `getHomeContent()` in `lib/content.ts`.
+To announce a show, add an entry to the `shows` list in `getHomeContent()` in `lib/content.ts`. The Eastern date decides which show is next and which are past, so nothing needs editing after a show.
 
 ## Images
 
