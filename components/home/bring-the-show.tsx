@@ -3,9 +3,9 @@ import { ArrowRight } from 'lucide-react'
 import { SIGNUP_URL } from '@/lib/signup'
 import type { PartnerImageKey, PartnerImages } from '@/lib/types'
 
-const doors: { key: PartnerImageKey; title: string; text: string; border: string; button: string }[] = [
-    { key: 'sponsor', title: 'Sponsor an event', text: 'Put your business behind local artists and live music.', border: 'border-ggr-cyan', button: 'bg-ggr-cyan text-black' },
-    { key: 'venue', title: 'Host an event', text: "Have a room or a stage? Let's talk about a show.", border: 'border-ggr-violet', button: 'bg-ggr-violet text-white' },
+const doors: { key: PartnerImageKey; title: string; text: string; photo: string; border: string; button: string }[] = [
+    { key: 'sponsor', title: 'Sponsor an event', text: 'Put your business behind local artists and live music.', photo: 'brightness-150', border: 'border-ggr-cyan', button: 'bg-ggr-cyan text-black' },
+    { key: 'venue', title: 'Host an event', text: "Have a room or a stage? Let's talk about a show.", photo: '', border: 'border-ggr-violet', button: 'bg-ggr-violet text-white' },
 ]
 
 export default function BringTheShow({ images }: { images: PartnerImages }) {
@@ -19,13 +19,13 @@ export default function BringTheShow({ images }: { images: PartnerImages }) {
 
                 <div className="grid gap-6 md:grid-cols-2">
                     {doors.map((door) => (
-                        <div key={door.key} className={`relative flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-2xl border-b-6 md:min-h-[32rem] ${door.border}`}>
+                        <div key={door.key} className={`relative flex min-h-[32rem] flex-col justify-end overflow-hidden rounded-2xl border-b-6 ${door.border}`}>
                             <Image
                                 src={images[door.key].src}
                                 alt={images[door.key].alt}
                                 fill
                                 sizes="(min-width: 1152px) 540px, (min-width: 768px) 48vw, 100vw"
-                                className="object-cover"
+                                className={`object-cover ${door.photo}`}
                                 placeholder="blur"
                                 blurDataURL={images[door.key].blurDataURL}
                             />
