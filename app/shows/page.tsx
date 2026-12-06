@@ -3,17 +3,17 @@ import Link from "next/link";
 import { HeroHeader } from "@/components/header";
 import FooterSection from "@/components/footer";
 import { NextEvent } from "@/components/shows/next-event";
-import { getHomeContent } from "@/lib/content";
+import { formatEventDateLong, getHomeContent } from "@/lib/content";
 import { buildMusicEventJsonLd, serializeJsonLd } from "@/lib/music-event";
 import { SIGNUP_URL } from "@/lib/signup";
-import { easternToday, getUpcomingEvent } from "@/lib/show-state";
+import { easternToday, splitShows } from "@/lib/show-state";
 
 export const metadata: Metadata = {
     title: "Shows",
-    description: "The next GGR Music Group show: date, venue, doors, age limit and tickets.",
+    description: "GGR Music Group shows: the next one when it is announced, and past shows with date, venue and town.",
 };
 
-// Whether there is an upcoming event depends on today's date (Eastern). Same approach as the home page: regenerate
+// Which show is next and which are past depends on today's date (Eastern). Same approach as the home page: regenerate
 // this static page at most once an hour, so it flips within about an hour of Eastern midnight without a redeploy.
 // Must be a literal number (Next reads it statically).
 export const revalidate = 3600;
@@ -21,8 +21,8 @@ export const revalidate = 3600;
 const LINK_CLASS = "underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 export default async function Shows() {
-    const { nextEvent } = await getHomeContent();
-    const event = getUpcomingEvent(easternToday(), nextEvent);
+    const { shows } = await getHomeContent();
+    const { next: event, past } = splitShows(easternToday(), shows);
 
     return (
         <>
@@ -59,6 +59,28 @@ export default async function Shows() {
                         </p>
                     </section>
                 )}
+
+                <section aria-labelledby="past-shows" className="mt-16 space-y-4">
+                    <h2 id="past-shows" className="text-2xl font-medium">
+                        Past shows
+                    </h2>
+                    <ul className="divide-y border-y">
+                        {past.map((show) => (
+                            <li key={show.title} className="space-y-1 py-5">
+                                <h3 className="text-xl">{show.title}</h3>
+                                <p className="text-muted-foreground">
+                                    <time dateTime={show.date}>{formatEventDateLong(show.date)}</time>
+                                    {` · ${show.venueName} · ${show.city}, ${show.state}`}
+                                </p>
+                                <p>
+                                    <Link href="/gallery" className={LINK_CLASS}>
+                                        Photo gallery
+                                    </Link>
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
             </main>
 
             <FooterSection />

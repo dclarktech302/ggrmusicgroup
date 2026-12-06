@@ -18,26 +18,28 @@ function dayNumber(isoDate: string): number {
 }
 
 /**
- * Which state the home hero's show stub is in. `today` and the event dates are YYYY-MM-DD strings, so
- * plain string comparison orders them. The event day itself still counts as upcoming.
+ * Splits the shows list by date, whatever order it is written in. `today` and the show dates are YYYY-MM-DD strings,
+ * so plain string comparison orders them. `next` is the soonest show dated today or later (the show day itself still
+ * counts as upcoming); `past` is every earlier show, newest first.
  */
-export function getShowState(
-    today: string,
-    nextEvent?: Pick<GgrEvent, 'date'>,
-    lastEvent?: Pick<GgrEvent, 'date'>,
-): ShowState {
-    if (nextEvent && nextEvent.date >= today) return 'upcoming';
-    if (lastEvent) {
-        const daysAgo = dayNumber(today) - dayNumber(lastEvent.date);
-        if (daysAgo >= 0 && daysAgo <= RECAP_WINDOW_DAYS) return 'recent';
-    }
-    return 'tba';
+export function splitShows<T extends Pick<GgrEvent, 'date'>>(today: string, shows: T[]): { next?: T; past: T[] } {
+    const byDate = [...shows].sort((a, b) => a.date.localeCompare(b.date));
+    return {
+        next: byDate.find((show) => show.date >= today),
+        past: byDate.filter((show) => show.date < today).reverse(),
+    };
 }
 
 /**
- * The event the /shows page features: the announced one on its day or before, otherwise none. The same rule as
- * 'upcoming' above, so the page and the hero agree.
+ * Which state the home hero's show stub is in, and the show it describes: the next one, else the newest past one for
+ * RECAP_WINDOW_DAYS, else none. Built on splitShows(), as the /shows page is, so the two agree.
  */
-export function getUpcomingEvent<T extends Pick<GgrEvent, 'date'>>(today: string, nextEvent?: T): T | undefined {
-    return getShowState(today, nextEvent) === 'upcoming' ? nextEvent : undefined;
+export function getHeroShow<T extends Pick<GgrEvent, 'date'>>(today: string, shows: T[]): { state: ShowState; event?: T } {
+    const {
+        next,
+        past: [last],
+    } = splitShows(today, shows);
+    if (next) return { state: 'upcoming', event: next };
+    if (last && dayNumber(today) - dayNumber(last.date) <= RECAP_WINDOW_DAYS) return { state: 'recent', event: last };
+    return { state: 'tba' };
 }
