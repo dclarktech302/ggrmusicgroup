@@ -26,7 +26,7 @@ is issue #17.
 | --- | --- | --- |
 | Install | `pnpm install` | yes |
 | Lint | `pnpm lint` | yes |
-| Tests | `pnpm test` (Node 22.18 or newer) | yes |
+| Tests | `pnpm test` (Node 24) | yes |
 | Types | `pnpm exec tsc --noEmit` | yes |
 | Build | `pnpm build` | try it; if it can't fetch something, the Vercel preview builds it |
 
