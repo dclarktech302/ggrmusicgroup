@@ -11,7 +11,7 @@ pnpm install
 pnpm dev   # http://localhost:3000
 ```
 
-No environment variables are needed. The other scripts are in [`package.json`](package.json). `pnpm test` needs Node 22.18 or newer.
+No environment variables are needed. The other scripts are in [`package.json`](package.json). `pnpm test` needs Node 24.
 
 ## Project structure
 
