@@ -260,9 +260,37 @@ input[type="checkbox"]:checked:hover {
 .ggr-push { animation: ggr-push 12s ease-out forwards; }
 .ggr-rise { animation: ggr-rise .8s ease-out both; }
 
+/* Between-shows hero slideshow (components/home/between-shows-slideshow.tsx). Four slides share one loop of
+   4 x --ggr-slide-hold. Each shows for the hold time, then crossfades into the next over --ggr-slide-fade.
+   The keyframe percentages are fade/loop (6.25%) and hold/loop (25%) for those 4 slides, 7s and 1.75s. A slide's delay is its
+   index (--i, set inline) times the hold, less one fade, so slide 0 is fully visible from the first paint and
+   each slide fades in while the one before fades out. */
+.ggr-slide {
+    --ggr-slide-hold: 7s;
+    --ggr-slide-fade: 1.75s;
+    opacity: 0;
+    animation: ggr-slide calc(4 * var(--ggr-slide-hold)) linear infinite;
+    animation-delay: calc(var(--i) * var(--ggr-slide-hold) - var(--ggr-slide-fade));
+}
+
+@keyframes ggr-slide {
+    0% { opacity: 0; }
+    6.25% { opacity: 1; }
+    25% { opacity: 1; }
+    31.25% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
 /* Darkens the hero photo so the type stays legible: top-to-bottom on phones, left-to-right (plus a vertical layer) from lg. */
 .ggr-scrim {
     background: linear-gradient(180deg, rgba(10, 9, 18, .78) 0%, rgba(10, 9, 18, .68) 30%, rgba(10, 9, 18, .86) 62%, #0a0912 88%);
+}
+
+/* Between shows there is no stub at the bottom, so on phones and tablets the lower half lets the slideshow show. */
+@media (max-width: 1023.98px) {
+    .ggr-scrim-between {
+        background: linear-gradient(180deg, rgba(10, 9, 18, .78) 0%, rgba(10, 9, 18, .68) 30%, rgba(10, 9, 18, .4) 62%, rgba(10, 9, 18, .55) 92%, #0a0912 100%);
+    }
 }
 
 @media (min-width: 1024px) {
@@ -308,10 +336,16 @@ input[type="checkbox"]:checked:hover {
 @media (prefers-reduced-motion: reduce) {
     .ggr-push,
     .ggr-rise,
+    .ggr-slide,
     .ggr-grain,
     .ggr-glitch,
     .ggr-ticker-track,
     .ggr-lightbox-in {
         animation: none !important;
     }
+
+    /* Slideshow: one still photo, the first. The rest are not rendered, so their lazy images are never fetched. */
+    .ggr-slide { opacity: 0; }
+    .ggr-slide:first-child { opacity: 1; }
+    .ggr-slide:not(:first-child) { display: none; }
 }
