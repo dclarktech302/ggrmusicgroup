@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { archivo, jetbrainsMono } from '@/components/home/fonts';
+import { BetweenShowsSlideshow } from '@/components/home/between-shows-slideshow';
 import { GhoCaseHero } from '@/components/home/ghocase-hero';
 import { ShowStub } from '@/components/home/show-stub';
 import { VenueStrip } from '@/components/home/venue-strip';
@@ -12,16 +13,16 @@ const LINK_CLASS =
 
 /**
  * Home hero, rendered by app/page.tsx: a full-bleed photo, a stacked headline, the call to action and a ticket stub
- * that shows the next show, the last show's recap, or "to be announced" depending on the date.
+ * that shows the next show. With no show dated today or later (between shows) the ticket stub gives way to a slow
+ * slideshow of gallery photos and a link to the gallery.
  *
- * The date is read when the page is rendered, so app/page.tsx revalidates on a timer to keep the stub current.
+ * The date is read when the page is rendered, so app/page.tsx revalidates on a timer to keep the hero current.
  * The container widths (736px at md, 1456px at lg) are shared with HeroHeader via app/page.tsx so the logo lines
  * up with the headline's left edge.
  */
 export default async function GgrHero() {
-    const { heroImage, showHeroImage, ctaHref, shows, artistsHref } = await getHomeContent();
-    const { state, event } = getHeroShow(easternToday(), shows);
-    const nextEvent = state === 'upcoming' ? event : undefined;
+    const { heroImage, betweenShowsImages, showHeroImage, ctaHref, shows, artistsHref } = await getHomeContent();
+    const { event: nextEvent } = getHeroShow(easternToday(), shows);
 
     // The show-specific hero only while that show is the upcoming one; afterwards the default hero returns by itself.
     const showVariant = nextEvent?.heroVariant === 'ghocase' ? nextEvent : undefined;
@@ -32,20 +33,24 @@ export default async function GgrHero() {
                 <GhoCaseHero event={showVariant} image={showHeroImage} ctaHref={ctaHref} />
             ) : (
                 <section className="relative isolate flex min-h-[max(844px,100svh)] flex-col overflow-hidden bg-ggr-ink text-ggr-bone md:min-h-[860px]">
-                    <div aria-hidden className="ggr-push absolute inset-0 -z-10">
-                        <Image
-                            src={heroImage.src}
-                            alt=""
-                            fill
-                            preload
-                            sizes="100vw"
-                            className="object-cover"
-                            style={{ objectPosition: heroImage.objectPosition }}
-                            placeholder="blur"
-                            blurDataURL={heroImage.blurDataURL}
-                        />
-                    </div>
-                    <div aria-hidden className="ggr-scrim absolute inset-0 -z-10" />
+                    {nextEvent ? (
+                        <div aria-hidden className="ggr-push absolute inset-0 -z-10">
+                            <Image
+                                src={heroImage.src}
+                                alt=""
+                                fill
+                                preload
+                                sizes="100vw"
+                                className="object-cover"
+                                style={{ objectPosition: heroImage.objectPosition }}
+                                placeholder="blur"
+                                blurDataURL={heroImage.blurDataURL}
+                            />
+                        </div>
+                    ) : (
+                        <BetweenShowsSlideshow images={betweenShowsImages} />
+                    )}
+                    <div aria-hidden className={`ggr-scrim absolute inset-0 -z-10 ${nextEvent ? '' : 'ggr-scrim-between'}`} />
 
                     <div className="relative mx-auto flex w-full flex-1 flex-col px-8 pb-6 pt-[88px] md:max-w-[736px] md:px-6 md:pt-[104px] lg:max-w-[1456px] lg:px-14 lg:pb-16 lg:pt-[112px]">
                         <div className="ggr-rise flex flex-col gap-3.5 md:gap-6">
@@ -68,6 +73,11 @@ export default async function GgrHero() {
                                 >
                                     Sign up for updates
                                 </a>
+                                {!nextEvent && (
+                                    <Link href="/gallery" className={`${LINK_CLASS} py-2`}>
+                                        See the gallery
+                                    </Link>
+                                )}
                                 {artistsHref && (
                                     <Link href={artistsHref} className={LINK_CLASS}>
                                         Artists: perform
@@ -76,9 +86,11 @@ export default async function GgrHero() {
                             </div>
                         </div>
 
-                        <div className="ggr-rise mt-auto pt-10 lg:pt-16">
-                            <ShowStub state={state} event={event} />
-                        </div>
+                        {nextEvent && (
+                            <div className="ggr-rise mt-auto pt-10 lg:pt-16">
+                                <ShowStub event={nextEvent} />
+                            </div>
+                        )}
                     </div>
                 </section>
             )}

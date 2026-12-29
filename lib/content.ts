@@ -1,6 +1,6 @@
-import { getImage, imageFields, imageWithAlt } from '@/lib/images';
+import { getImage, imageFields, imageWithAlt, type ImageSlug } from '@/lib/images';
 import { SIGNUP_URL } from '@/lib/signup';
-import type { GgrEvent, HomeContent, OfferImages, PartnerImages, ShowsContent } from '@/lib/types';
+import type { GgrEvent, HeroImage, HomeContent, OfferImages, PartnerImages, ShowsContent } from '@/lib/types';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -14,10 +14,18 @@ export async function getHomeContent(): Promise<HomeContent> {
     const hero = getImage('img-4508');
     // Photo for the GHO-CASE hero variant (performer in cyan-blue stage light, 1169x1300).
     const showHero = getImage('img-4515');
+    // Between-shows slideshow photos (see betweenShowsImages below).
+    const slide = (slug: ImageSlug, objectPosition = 'center 30%'): HeroImage => {
+        const { src, width, height, blurDataURL } = getImage(slug);
+        return { src, width, height, blurDataURL, objectPosition };
+    };
 
     return {
         ctaHref: SIGNUP_URL,
         heroImage: { src: hero.src, width: hero.width, height: hero.height, blurDataURL: hero.blurDataURL, objectPosition: 'center 30%' },
+        // Four gallery photos for the between-shows hero, in this order; to swap one, change its slug. The first is the
+        // one preloaded, so keep the strongest there. The slide timing in globals.css is written for exactly four.
+        betweenShowsImages: [slide('img-4508'), slide('ggr-photo-03'), slide('ggr-photo-36', '75% 30%'), slide('ggr-photo-05')],
         showHeroImage: { src: showHero.src, width: showHero.width, height: showHero.height, blurDataURL: showHero.blurDataURL, objectPosition: '21% 0%' },
         // artistsHref is unset on purpose: the "Artists: perform" link stays hidden until a destination exists.
         // Baseline test photos for the mosaic component (imageFields() fills thumbSrc/fullSrc/width/height/blurDataURL).
@@ -29,8 +37,9 @@ export async function getHomeContent(): Promise<HomeContent> {
             { id: 'dj', label: 'PHOTO · DJ', alt: 'Mixing console with lit faders', gradient: 'linear-gradient(140deg,#777,#222)', ...imageFields('sound-board') },
         ],
         // Every show, in any order. The date (Eastern) decides: today or later is the next show (the soonest if there are
-        // several); earlier is past, listed on /shows, and the newest one gets the home recap for 45 days. So nothing
-        // needs editing after a show. To announce one, add an entry; leave `heroVariant` off for the default hero.
+        // several); earlier is past and listed on /shows. With no show today or later the home hero is the between-shows
+        // slideshow. So nothing needs editing after a show. To announce one, add an entry; leave `heroVariant` off for the
+        // default hero.
         shows: [
             {
                 // Same wording as the Eventbrite listing.
